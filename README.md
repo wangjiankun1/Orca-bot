@@ -29,6 +29,7 @@ docs/
   runbooks/               所有者要做的操作，逐步写明
   research/               调研记录
   handoffs/               方案记录，由所有者在群里启动实现
+  acceptance/             验收记录
 ```
 
 ## 怎么开始
