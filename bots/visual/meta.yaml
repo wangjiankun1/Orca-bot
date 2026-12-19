@@ -1,0 +1,9 @@
+# 只能在 Orca 界面里由所有者修改的设置。本文件是记录，不是配置源。
+name: ioc-前端-专题
+agent: claude
+permission: ask            # Ask for approval
+project: hlj_ioc_zhuantiyingyonggoujian_qd
+look_around: off
+memory_upkeep: default
+status: active
+# 现有 bot，原名 visual-前端

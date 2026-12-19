@@ -1,0 +1,46 @@
+# bot 登记表：仓库目录与实机 bot 的对应关系。
+#
+# 显示名是 Orca 里 bot 的名字，群聊里 @ 的就是它。
+# 目录名是 ~/.orca/bots/ 下的文件夹名。它由 Orca 在建 bot 时决定，之后不能改，
+# 所以现有 bot 的目录名和显示名对不上（例如 visual 对应 ioc-前端-专题）。
+#
+# 新建 bot 时，让首席 bot 把显示名起得和这里一致；目录名在 bot 创建后由所有者回填。
+# status 取值: active（在用）、paused（停用）、archived（已归档）
+
+bots:
+  # ---- 首席 bot ----
+  - name: 首席
+    folder: chief
+
+  # ---- ioc 开发场景 ----
+  - name: ioc-总管
+    folder: ioc-lead
+
+  - name: ioc-前端-专题
+    folder: visual
+    status: active
+
+  - name: ioc-前端-指标
+    folder: ioc-fe-zhibiao
+
+  - name: ioc-后端-指标
+    folder: ioc
+    status: active
+
+  - name: ioc-后端-索引
+    folder: ioc-be-index
+
+  - name: ioc-测试
+    folder: ioc-2
+    status: active
+
+  - name: ioc-评审
+    folder: rv
+    status: active
+
+groups:
+  - name: ioc-讨论
+    folder: ioc-discuss
+
+  - name: ioc-开发
+    folder: ioc-dev

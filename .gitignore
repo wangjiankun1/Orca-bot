@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地路径等私有信息，不进 git
+*.local.yaml
+.env

@@ -1,0 +1,9 @@
+# 只能在 Orca 界面里由所有者修改的设置。本文件是记录，不是配置源。
+name: ioc-前端-指标
+agent: claude
+permission: ask            # Ask for approval
+project: hlj_ioc_zhibiaoguanli_qiandaun
+look_around: off
+memory_upkeep: default
+status: active
+# 新建

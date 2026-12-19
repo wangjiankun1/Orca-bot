@@ -1,0 +1,9 @@
+# 首席 bot 的元数据。这些设置只能在 Orca 界面里由所有者修改，本文件只是记录。
+name: 首席
+agent: claude
+permission: ask            # Ask for approval
+project: Orca-bot          # 界面里的 Bound project
+look_around: off
+memory_upkeep: default
+status: active
+created: ""

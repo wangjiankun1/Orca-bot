@@ -1,0 +1,8 @@
+# 仓库里统一用 LF。
+# 脚本按内容比对 SOUL.md 并忽略行尾差异，但仓库侧保持 LF 可以避免只差行尾的假漂移。
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
