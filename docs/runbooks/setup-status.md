@@ -35,8 +35,8 @@
 
 2026-12-19 所有者指示权限问题先忽略，不阻塞下一步。
 
-- [ ] 3 个新 bot 的 Permissions 还是空值（跟随全局默认）。请在各自的设置页明确选成 Ask for approval。
-- [ ] 首席 bot 的 Permissions 现在是 Accept edits，原先设置的是 Ask for approval。如果不是有意修改，请改回。
+- [x] 3 个新 bot 的 Permissions 已明确选成 Ask for approval（2026-12-19，所有者授权代为在界面上操作）。
+- [x] 首席 bot 的 Permissions 已从 Accept edits 改回 Ask for approval（同上）。逐个读回核对：8 个 bot 的 bot 级权限和主聊天的权限都是“请求批准”。
 
 ## 第 8 步验收发现（待所有者决定）
 
@@ -60,6 +60,6 @@
 尚待完成：
 
 - [ ] 所有者审阅并合并上面的分支，批准后同步实机。
-- [ ] 权限：由所有者授权，在界面上把 3 个新 bot 和首席固定为 Ask for approval。结果回填在这里。
+- [x] 权限：已代为在界面上把 3 个新 bot 和首席固定为 Ask for approval，并核对了全部 8 个 bot。
 - [ ] 验收：所有者在首席的主聊天里发起一次巡检，首席自己运行脚本并给出整改清单。
 - [ ] 场景模具（立项问卷、角色原型、场景档案模板、数量上限规则）：第二个场景到来之前完成。
