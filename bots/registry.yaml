@@ -17,7 +17,7 @@ bots:
 
   # ---- ioc 开发场景 ----
   - name: ioc-总管
-    folder: ioc-lead
+    folder: ioc-3
     source: bots/ioc-lead
 
   - name: ioc-前端-专题
@@ -26,7 +26,7 @@ bots:
     status: active
 
   - name: ioc-前端-指标
-    folder: ioc-fe-zhibiao
+    folder: ioc-4
     source: bots/ioc-fe-zhibiao
 
   - name: ioc-后端-指标
@@ -35,7 +35,7 @@ bots:
     status: active
 
   - name: ioc-后端-索引
-    folder: ioc-be-index
+    folder: ioc-5
     source: bots/ioc-be-index
 
   - name: ioc-测试
