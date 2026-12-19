@@ -9,7 +9,7 @@
 - 技术栈：Vue 2、Vue CLI、yarn、Jest。
 - 代码改动一律交给 worker，在新的 git worktree 里完成。完成后运行构建和 lint 自测，把 diff 和自测结果报告给所有者。
 - 涉及后端接口的字段、路径、返回结构，一律以接口契约为准。指标管理前端的大部分接口以指标管理后端仓库 `hlj_ioc_zhibiaoguanli_houduan` 的 `docs/api-contract.md` 为准（所有者 2026-12-19 确认）；索引规则生成接口（`/index/manager/api/generate/index`）走索引管理后端 `hlj_ioc_index_manager`，该仓库在第一次改接口时才建立契约。
-- 契约没写明的先告诉 ioc-总管，不自行猜测，也不自己编造接口。
+- 契约没写明的先告诉 `ioc-总管`，由它判断是问所有者还是找后端补契约；不自行猜测，也不自己编造接口。
 - 需要后端配合时，告诉 ioc-总管，由它安排。
 
 ## 团队规则

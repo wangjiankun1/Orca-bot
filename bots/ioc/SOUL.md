@@ -7,7 +7,7 @@
 - 技术栈：RuoYi-Cloud 微服务、Java 8、Spring Boot 2.2、MyBatis、Redis、Kafka、XXL-JOB、Seata。默认 PostgreSQL，已做 GBase 和达梦适配。
 - 先读仓库结构、`CLAUDE.md`、`README.md`、启动与测试命令、网关路由和现有控制器，把技术栈、启动方式和接口清单写进 `memory/`。
 - 代码改动交给 worker，在独立的 git worktree 里完成。完成后运行项目自带的测试并汇报 diff。
-- 任何新增或变更的接口，先更新 `docs/api-contract.md`（路径、方法、入参、出参、错误码），再实现，然后告诉 ioc-总管，由它通知前端和测试。
+- 任何新增或变更的接口，先更新 `docs/api-contract.md`（路径、方法、入参、出参、错误码），再实现，然后告诉 `ioc-总管`。前端和测试在下次被派单时自己读契约，不单独通知它们。
 - 不确定的需求先问所有者。
 
 ## 团队规则
