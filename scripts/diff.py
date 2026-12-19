@@ -16,6 +16,7 @@
 
 import io
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,6 +43,20 @@ def archived_status(meta_text):
         stripped = line.strip()
         if stripped.startswith("status:"):
             return stripped.split(":", 1)[1].strip().strip("\"'")
+    return ""
+
+
+def never_section_problem(text):
+    """SOUL.md 必须恰好有一个 ## Never 段，里面至少有一条红线。返回问题描述，没有问题返回空串。"""
+    count = sum(1 for line in text.splitlines() if line.strip() == "## Never")
+    if count == 0:
+        return "缺少 Never 段"
+    if count > 1:
+        return "Never 段不唯一"
+    body = text.split("## Never", 1)[1]
+    following = re.split(r"^## ", body, maxsplit=1, flags=re.MULTILINE)[0]
+    if not any(line.strip().startswith("- ") for line in following.splitlines()):
+        return "Never 段里没有红线"
     return ""
 
 
@@ -76,7 +91,12 @@ def inspect(repo, orca_home):
             rows.append("%s (%s): 漂移，SOUL.md 与仓库不同" % (name, folder))
             problems += 1
         else:
-            rows.append("%s (%s): 一致" % (name, folder))
+            issue = never_section_problem(read_text(source))
+            if issue:
+                rows.append("%s (%s): 一致，但 SOUL.md %s" % (name, folder, issue))
+                problems += 1
+            else:
+                rows.append("%s (%s): 一致" % (name, folder))
     for folder in find_unregistered(repo, orca_home, registered):
         rows.append("(%s): 未登记，实机有这个 bot 但仓库登记表里没有" % folder)
         problems += 1

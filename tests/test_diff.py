@@ -94,6 +94,26 @@ class DiffTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("已归档，实机已无", result.stdout)
 
+    def test_soul_without_a_never_section_is_reported_even_when_both_sides_match(self):
+        soul = "# 有问题的 bot\n\n职责说明。\n"
+        make_repo(self.repo, bots=[simple_bot("有问题的 bot", "broken", soul=soul)])
+        make_orca_home(self.orca, [("broken", soul)])
+
+        result = self.run_diff()
+
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("缺少 Never 段", result.stdout)
+
+    def test_soul_with_two_never_sections_is_reported(self):
+        soul = "# 有问题的 bot\n\n职责说明。\n\n## Never\n\n- 一。\n\n## Never\n\n- 二。\n"
+        make_repo(self.repo, bots=[simple_bot("有问题的 bot", "broken", soul=soul)])
+        make_orca_home(self.orca, [("broken", soul)])
+
+        result = self.run_diff()
+
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("Never 段不唯一", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
