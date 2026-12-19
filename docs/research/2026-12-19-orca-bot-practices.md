@@ -43,6 +43,7 @@
 - 没人被 @ 时，按房间的 **Replies** 设置决定谁回应：全体、指定一个 bot、仅被 @ 时回应。
 - bot 回复里的 `@` 会唤醒同一台电脑上的成员，挂在同一个帖子下。链的起点必须是人发的帖子。
 - 没有主持人或 leader 角色。可用的控制只有 Replies 设置、暂停单个 bot、停止按钮。
+- 群记录只有群名、成员、Replies 和消息历史，没有群说明或群级共享上下文字段（1.4.314 实测；issue #73015 在 1.4.313 提出同一缺口）。群的共同约定只能写进各 bot 的 SOUL.md。
 - 旧版本有一条人类发言最多 6 次交接的上限（issue #46922），之后房间暂停等人回话。当前版本是否仍有这个上限没有查到。
 
 **结论**：群适合所有者主持的多角色讨论和流水线，不适合无人值守的自动接力。流水线群应把 Replies 设为 Only when mentioned。
@@ -109,4 +110,4 @@ worker 读不到派出它的 bot 的 SOUL.md 和技能，只拿到所在仓库�
 - 官方文档：[Bots](https://orca.dev/docs/bots)、[Bot security](https://orca.dev/docs/bots/security)、[Orchestration](https://orca.dev/docs/cli/orchestration)、[Multi-repo projects](https://orca.dev/docs/model/multi-repo-projects)、[Settings](https://orca.dev/docs/settings)
 - 社区文章：[WaytoAGI](https://www.waytoagi.com/en/kb/ai-coding/orca-multi-agent-team-guide)、[好文集](https://haowenji.com/articles/x-2129930926910242817)、[白牙实验室](https://baiyalab.com/notes/orca-bot-army-setup)、[ferstar](https://blog.ferstar.org/posts/goodbye-sessions-hello-bots)
 - 通用设计：[四种编排模式](https://ossaihub.com/learn/expert/e-04-multi-agent-orchestration)、[群聊路由设计](https://thread-transfer.com/blog/2026-06-17-multi-agent-group-chat-routing-design)
-- 官方仓库 issue：[#48867](https://github.com/stablyai/orca/issues/48867)（协调 bot）、[#46922](https://github.com/stablyai/orca/issues/46922)（群聊交接上限）、[#49924](https://github.com/stablyai/orca/issues/49924)（worker 读不到 SOUL.md）、[#45994](https://github.com/stablyai/orca/issues/45994)（导出 bot）
+- 官方仓库 issue：[#48867](https://github.com/stablyai/orca/issues/48867)（协调 bot）、[#46922](https://github.com/stablyai/orca/issues/46922)（群聊交接上限）、[#49924](https://github.com/stablyai/orca/issues/49924)（worker 读不到 SOUL.md）、[#45994](https://github.com/stablyai/orca/issues/45994)（导出 bot）、[#73015](https://github.com/stablyai/orca/issues/73015)（群没有群说明字段）
