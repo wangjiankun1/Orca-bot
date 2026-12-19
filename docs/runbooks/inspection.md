@@ -9,6 +9,7 @@
 ```
 python scripts/inspect.py                # 最近 7 天
 python scripts/inspect.py --since-days 3 # 最近 3 天
+python scripts/inspect.py --detail       # 附上群记录原文，用于核对判据 1、2、6
 ```
 
 它只读，所有者批准一次就能拉齐：

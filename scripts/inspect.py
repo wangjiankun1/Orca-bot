@@ -101,7 +101,7 @@ def find_orca_cli(explicit):
     return local if os.path.isfile(local) else None
 
 
-def group_facts(data_dir, since_ms, names, group_filter):
+def group_facts(data_dir, since_ms, names, group_filter, detail=False):
     """群的设置和窗口内的群记录。返回 (群列表, 未能检查的原因)。"""
     path = os.path.join(data_dir, "orchestration.db")
     if not os.path.isfile(path):
@@ -116,7 +116,7 @@ def group_facts(data_dir, since_ms, names, group_filter):
             record = json.loads(row["record"])
             if group_filter and record.get("name") != group_filter:
                 continue
-            groups.append(read_group(con, record, since_ms, names))
+            groups.append(read_group(con, record, since_ms, names, detail))
         return groups, ""
     except (sqlite3.Error, ValueError) as error:
         return [], "读取群记录失败: %s" % error
@@ -124,7 +124,7 @@ def group_facts(data_dir, since_ms, names, group_filter):
         con.close()
 
 
-def read_group(con, record, since_ms, names):
+def read_group(con, record, since_ms, names, detail=False):
     group = {
         "name": record.get("name"),
         "reply": (record.get("replyMode") or {}).get("kind"),
@@ -138,14 +138,18 @@ def read_group(con, record, since_ms, names):
         "notices": [],
         "told": 0,
         "everyone": 0,
+        "detail": [],
     }
-    for row in con.execute("select record from bot_group_messages where group_id = ?", (record.get("id"),)):
+    for row in con.execute("select sequence, record from bot_group_messages where group_id = ?", (record.get("id"),)):
         message = json.loads(row["record"])
         if since_ms and (message.get("createdAt") or 0) < since_ms:
             continue
         group["messages"] += 1
         author = message.get("author") or {}
         text = message.get("text") or ""
+        who = "所有者" if author.get("kind") == "owner" else (author.get("name") or "")
+        if detail:
+            group["detail"].append("[%s] %s：%s" % (row["sequence"], who, short(text, 120)))
         if author.get("kind") == "owner":
             group["owner_messages"] += 1
             if "@everyone" in text:
@@ -165,6 +169,10 @@ def read_group(con, record, since_ms, names):
             reply = MENTION.sub("", (turn.get("reply") or "").strip())
             if reply and len(reply) <= ECHO_MAX and ECHO.match(reply):
                 group["echoes"].append("%s：%s" % (who, short(reply, 30)))
+            if detail and turn.get("reply"):
+                group["detail"].append("    → %s（%s，%d 秒）：%s" % (
+                    turn.get("botName") or who, turn.get("outcome") or "无结果", (turn.get("durationMs") or 0) // 1000, short(turn.get("reply"), 160)
+                ))
     return group
 
 
@@ -225,7 +233,7 @@ def chat_facts(orca_cli, names):
     return rows
 
 
-def build_report(repo, orca_home, data_dir, since_ms, group_filter, orca_cli):
+def build_report(repo, orca_home, data_dir, since_ms, group_filter, orca_cli, detail=False):
     names = load_bot_names(orca_home)
     out = ["# 巡检数据（%s）" % datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), ""]
     missing = []
@@ -240,7 +248,7 @@ def build_report(repo, orca_home, data_dir, since_ms, group_filter, orca_cli):
     decided = decided_lines(repo, orca_home)
     out += ["- %s：%s" % (name, line) for name, line in decided] or ["- 没有找到这类记录"]
     out += ["", "## 3. 群", ""]
-    groups, problem = group_facts(data_dir, since_ms, names, group_filter)
+    groups, problem = group_facts(data_dir, since_ms, names, group_filter, detail)
     if problem:
         out.append("- 未能检查：%s" % problem)
     for group in groups:
@@ -255,6 +263,8 @@ def build_report(repo, orca_home, data_dir, since_ms, group_filter, orca_cli):
             "- 所有者消息里的 @everyone：%d" % group["everyone"],
             "",
         ]
+        if detail:
+            out += ["#### 群记录原文（窗口内，最多 400 行）", ""] + group["detail"][:400] + [""]
     out += ["## 4. 未关闭的事项", ""]
     items, problem = item_facts(data_dir, names)
     out += ["- %s" % item for item in items] or ["- 没有未关闭的事项"]
@@ -286,13 +296,14 @@ def main(argv=None):
     parser.add_argument("--since-days", type=float, default=7, help="只看最近几天，0 表示全部")
     parser.add_argument("--group", help="只看这一个群")
     parser.add_argument("--orca-cli", help="orca 命令的路径；不填时自动查找")
+    parser.add_argument("--detail", action="store_true", help="附上窗口内每条群记录的原文，用于核对判据 1、2、6")
     args = parser.parse_args(argv)
 
     since_ms = 0
     if args.since_days:
         since_ms = int((datetime.datetime.now() - datetime.timedelta(days=args.since_days)).timestamp() * 1000)
     orca_cli = find_orca_cli(args.orca_cli)
-    print(build_report(args.repo, args.orca_home, args.data_dir, since_ms, args.group, orca_cli))
+    print(build_report(args.repo, args.orca_home, args.data_dir, since_ms, args.group, orca_cli, args.detail))
     return 0
 
 

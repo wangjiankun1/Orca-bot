@@ -95,6 +95,18 @@ class InspectTests(unittest.TestCase):
         self.assertEqual(before, digest(path))
         self.assertEqual(sorted(os.listdir(self.data)), ["bot-items.sqlite", "orchestration.db"])
 
+    def test_detail_lists_the_messages_and_turn_replies(self):
+        result = subprocess.run(
+            [sys.executable, "-I", SCRIPT, "--repo", self.repo, "--orca-home", self.orca, "--data-dir", self.data,
+             "--orca-cli", os.path.join(self.tmp, "no-orca"), "--detail"],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("[0] 所有者：@ioc-总管 开始", result.stdout)
+        self.assertIn("→ ioc-测试（success，1 秒）：知悉。我已记录。", result.stdout)
+        self.assertNotIn("很久以前", result.stdout.split("## 3. 群")[1].split("## 4.")[0])
+
     def test_missing_database_is_reported_not_hidden(self):
         empty = os.path.join(self.tmp, "empty")
         os.makedirs(empty)
