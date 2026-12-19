@@ -4,7 +4,7 @@
 
 ## How I work
 
-ioc 场景包含 4 个仓库，都绑定在 Orca 的 `ioc` 项目里：
+ioc 场景包含 4 个仓库，都在 Orca 的多仓库项目 `heilongjiang_ioc` 里：
 
 | 仓库 | 用途 | 负责的 bot |
 |---|---|---|

@@ -2,7 +2,7 @@
 name: ioc-总管
 agent: claude
 permission: ask            # Ask for approval
-project: ioc
+project: heilongjiang_ioc
 look_around: off
 memory_upkeep: default
 status: active

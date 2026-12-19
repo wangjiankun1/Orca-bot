@@ -35,43 +35,28 @@
 
 第 9 步是一次性的：此时还没有别的 bot 能代劳，所以由所有者在仓库里直接运行脚本。之后首席 bot 的 SOUL.md 只能由所有者亲手修改仓库里的文件，再经批准同步。
 
-## 第 3 步：建多仓库项目 ioc
+## 第 3 步：建多仓库项目
 
 目的：让需要跨仓库的 bot 能看到全部 4 个仓库。
 
-官方文档给了两种做法。先试 A，不行再用 B。
+做法是用父目录建项目，Orca 会自动扫描里面的 git 仓库：
 
-**方式 A：把一个已有的单仓库项目扩成多仓库项目**
+1. 侧栏 **Add project**，选择父目录 `D:\myjob\heilongjiang_ioc_lingji_pro`。
+2. Orca 扫描后建成多仓库项目，项目设置里应显示 4 个仓库。
+3. 记下项目的实际名称，后文的 `heilongjiang_ioc` 都指它。
 
-1. 在侧栏对 `hlj_ioc_zhibiaoguanli_houduan` 项目打开 **Project Settings**。
-2. 进入 **Repositories & folders**，点 **Add**。
-3. 依次添加另外 3 个仓库：
-   - `D:\myjob\heilongjiang_ioc_lingji_pro\hlj_ioc_zhibiaoguanli_qiandaun`
-   - `D:\myjob\heilongjiang_ioc_lingji_pro\hlj_ioc_zhuantiyingyonggoujian_qd`
-   - `D:\myjob\heilongjiang_ioc_lingji_pro\hlj_ioc_index_manager`
-4. 如果界面上能改项目显示名，改成 `ioc`。改不了就保持原名，告诉首席 bot 实际叫什么。
+2026-12-19 的实际情况：项目名是 `heilongjiang_ioc`，包含 4 个业务仓库。同一目录下的两个大屏仓库没有被扫进项目。原来的 4 个单仓库项目保留，两个开发 bot 仍绑定各自的单仓库项目。
 
-这样 4 个仓库都在一个项目里，原来绑定这个项目的 `ioc-后端-指标` 不用改绑定。
+## 第 4 步：确认项目没有多余的东西
 
-**方式 B：用父目录新建一个项目**
+绑定项目后，bot 会加载项目的技能、环境变量和 MCP 作用域。建好项目后看一眼：
 
-如果方式 A 在界面上做不到：
-
-1. 侧栏 **Add project**，选择文件夹 `D:\myjob\heilongjiang_ioc_lingji_pro`。
-2. Orca 会扫描里面的 git 仓库并建成 **Multi-Repo Project**。
-3. 注意：这个目录里还有 2 个大屏仓库（`hlj_ioc_daping_hd`、`hlj_ioc_daping_qd`）和 2 份 Office 文件，会被一起扫进去。扫描后如果有办法移除成员，把这两个大屏仓库移除；移除不了就告诉首席 bot，由它记录实际成员。
-4. 项目名用 `ioc` 或 Orca 默认的名字，告诉首席 bot 实际叫什么。
-
-这种方式下新项目名可能和原有的单仓库项目重名，以后在 **Bound project** 下拉框里按仓库数量区分：有 4 个成员的是多仓库项目。
-
-## 第 4 步：确认 ioc 项目没有多余的东西
-
-绑定项目后，bot 会加载项目的技能、环境变量和 MCP 作用域。添加仓库后看一眼：
-
-1. **Project Settings** → **MCP servers**：应该都是 **Inherited** 或没有。
-2. **Project Settings** → **Secrets & environment**：不应该有项目级的变量。有的话告诉首席 bot。
+1. **项目设置** → **MCP 服务器**：项目里不应有单独添加的服务器，只继承全局的。
+2. **项目设置** → **密钥与环境**：环境变量和密钥都应为空。有的话告诉首席 bot。
 
 项目密钥需要你逐个授权，默认不带，这一项不用动。
+
+2026-12-19 的实际情况：MCP 服务器、环境变量、密钥都为空。
 
 ## 第 5 步：整改现有的 4 个 bot
 
@@ -81,8 +66,8 @@
 |---|---|---|
 | `visual-前端` | `ioc-前端-专题` | `hlj_ioc_zhuantiyingyonggoujian_qd`（保持不变） |
 | `ioc-后端` | `ioc-后端-指标` | `hlj_ioc_zhibiaoguanli_houduan`（保持不变） |
-| `ioc-测试` | `ioc-测试`（不变） | `ioc` |
-| `rv-评审` | `ioc-评审` | `ioc` |
+| `ioc-测试` | `ioc-测试`（不变） | `heilongjiang_ioc` |
+| `rv-评审` | `ioc-评审` | `heilongjiang_ioc` |
 
 每个 bot 都要做：
 
@@ -99,7 +84,7 @@
 
 | 名字 | 一句话职责 | Bound project |
 |---|---|---|
-| `ioc-总管` | 协调 ioc 开发场景：拆单、在开发群里接力、收口汇报。不写代码。 | `ioc` |
+| `ioc-总管` | 协调 ioc 开发场景：拆单、在开发群里接力、收口汇报。不写代码。 | `heilongjiang_ioc` |
 | `ioc-前端-指标` | 负责指标管理前端 hlj_ioc_zhibiaoguanli_qiandaun 的开发与自测。 | `hlj_ioc_zhibiaoguanli_qiandaun` |
 | `ioc-后端-索引` | 负责索引管理后端 hlj_ioc_index_manager 的开发，并维护接口契约。 | `hlj_ioc_index_manager` |
 
