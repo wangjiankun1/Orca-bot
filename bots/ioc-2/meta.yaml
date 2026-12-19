@@ -2,6 +2,7 @@
 name: ioc-测试
 agent: claude
 permission: ask            # Ask for approval
+rule_set: readonly
 project: heilongjiang_ioc
 look_around: off
 memory_upkeep: default

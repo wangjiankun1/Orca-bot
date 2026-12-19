@@ -6,10 +6,11 @@
 用法:
   python scripts/diff.py
 
-检查三类差异:
+检查四类差异:
   漂移       仓库和实机都有这个 bot，但 SOUL.md 内容不同
   实机缺失   仓库登记了，实机的 ~/.orca/bots/ 下没有对应目录
   未登记     实机上有带 SOUL.md 的目录，仓库登记表里没有（群聊目录没有 SOUL.md，不计）
+  规则块     业务 bot 的 SOUL.md 里生成的团队规则，与 rules/business-rules.md 不一致
 
 权限模式、绑定项目、Look around 这几项不在 bot 目录里，本脚本不检查，见 docs/runbooks/inspection.md。
 """
@@ -21,6 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import read_registry, read_text, same_text, soul_path  # noqa: E402
+from render import block_problem  # noqa: E402
 
 
 def find_unregistered(repo, orca_home, registered):
@@ -92,6 +94,8 @@ def inspect(repo, orca_home):
             problems += 1
         else:
             issue = never_section_problem(read_text(source))
+            if not issue:
+                issue = block_problem(repo, source_dir, read_text(source))
             if issue:
                 rows.append("%s (%s): 一致，但 SOUL.md %s" % (name, folder, issue))
                 problems += 1

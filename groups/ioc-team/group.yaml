@@ -3,8 +3,8 @@
 # 群里的行为约定写在各 bot 的 SOUL.md；操作步骤见 docs/runbooks/group-setup.md。
 name: ioc-协同
 purpose: >-
-  ioc 场景的统一入口。所有者在这里讨论方案，或附方案文件路径启动开发流水线。
-  讨论的产出写成文件放进 docs/handoffs/；实现时 @ioc-总管 拆单并按环节接力。
+  ioc 场景的统一入口。所有者在这里提需求，相关 bot 讨论，ioc-总管 汇总方案并请所有者确认后拆单接力。
+  业务方案不写进 Orca-bot 仓库，任务记录在 Orca 的事项里。
   只读和出草稿的环节可以自动接力；会产生实际改动的环节，等所有者发帖启动。
 reply_mode: mentions        # 界面上的 Only when mentioned
 members:
