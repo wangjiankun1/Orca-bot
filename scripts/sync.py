@@ -9,8 +9,10 @@
   python scripts/sync.py --apply              写入（需所有者事先批准）
   python scripts/sync.py --apply --only 名字  只同步一个 bot
 
-登记表是 bots/registry.yaml：每个 bot 以 "- name: 显示名" 开头，下一行 "folder: 目录名"。
-目录名是 Orca 在 ~/.orca/bots/ 下的文件夹名，它不一定等于显示名。
+登记表是 bots/registry.yaml。每个 bot 有三项：
+  name    显示名，Orca 里 bot 的名字
+  folder  实机目录名，~/.orca/bots/ 下的文件夹，由 Orca 在建 bot 时决定
+  source  定义在仓库里的位置，相对仓库根目录；省略时等于 bots/<folder>
 """
 
 import argparse
@@ -20,29 +22,44 @@ import sys
 
 
 def read_registry(repo):
-    """返回 [(显示名, 目录名)]。只认 registry.yaml 里 bots: 段的 name 和 folder 两个字段。"""
+    """返回 [(显示名, 实机目录名, 仓库定义位置)]。
+
+    只认 registry.yaml 里 bots: 段的三个字段：
+      name    显示名，Orca 里 bot 的名字
+      folder  实机目录名，~/.orca/bots/ 下的文件夹
+      source  定义在仓库里的位置，相对仓库根目录，例如 bots/ioc 或 chief。
+              可省略，省略时等于 bots/<folder>
+    """
     path = os.path.join(repo, "bots", "registry.yaml")
     if not os.path.isfile(path):
         raise SystemExit("找不到登记表: %s" % path)
     entries = []
-    name = None
+    fields = {}
     in_bots = False
+
+    def flush():
+        if "name" in fields and "folder" in fields:
+            entries.append((fields["name"], fields["folder"], fields.get("source") or "bots/" + fields["folder"]))
+
     for raw in io.open(path, encoding="utf-8").read().splitlines():
         line = raw.rstrip()
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
         if not line.startswith(" "):
+            flush()
+            fields = {}
             in_bots = stripped == "bots:"
-            name = None
             continue
         if not in_bots:
             continue
         if stripped.startswith("- name:"):
-            name = stripped.split(":", 1)[1].strip()
-        elif stripped.startswith("folder:") and name is not None:
-            entries.append((name, stripped.split(":", 1)[1].strip()))
-            name = None
+            flush()
+            fields = {"name": stripped.split(":", 1)[1].strip()}
+        elif ":" in stripped and "name" in fields:
+            key, value = stripped.split(":", 1)
+            fields[key.strip()] = value.strip()
+    flush()
     if not entries:
         raise SystemExit("登记表里没有 bot: %s" % path)
     return entries
@@ -53,11 +70,9 @@ def read_text(path):
         return handle.read()
 
 
-def soul_path(repo, folder):
-    """仓库里一个 bot 的 SOUL.md 路径。首席 bot 的定义在根目录的 chief/，其余在 bots/ 下。"""
-    if folder == "chief":
-        return os.path.join(repo, "chief", "SOUL.md")
-    return os.path.join(repo, "bots", folder, "SOUL.md")
+def soul_path(repo, source):
+    """仓库里一个 bot 的 SOUL.md。source 是相对仓库根目录的位置，例如 bots/ioc 或 chief。"""
+    return os.path.join(repo, source, "SOUL.md")
 
 
 def same_text(a, b):
@@ -66,21 +81,21 @@ def same_text(a, b):
 
 
 def plan(repo, orca_home, entries, only):
-    """算出每个 bot 的状态。返回 [(显示名, 目录名, 状态)]。"""
+    """算出每个 bot 的状态。entries 的每项是 (显示名, 实机目录名, 仓库定义位置)。"""
     plan_rows = []
-    for name, folder in entries:
-        source = soul_path(repo, folder)
+    for name, folder, source_dir in entries:
+        source = soul_path(repo, source_dir)
         target = os.path.join(orca_home, "bots", folder, "SOUL.md")
         if only and name not in only:
             continue
         if not os.path.isfile(source):
-            plan_rows.append((name, folder, "仓库缺少 SOUL.md"))
+            plan_rows.append((name, folder, source_dir, "仓库缺少 SOUL.md"))
         elif not os.path.isdir(os.path.dirname(target)):
-            plan_rows.append((name, folder, "实机不存在"))
+            plan_rows.append((name, folder, source_dir, "实机不存在"))
         elif not os.path.isfile(target) or not same_text(read_text(source), read_text(target)):
-            plan_rows.append((name, folder, "待写入"))
+            plan_rows.append((name, folder, source_dir, "待写入"))
         else:
-            plan_rows.append((name, folder, "一致"))
+            plan_rows.append((name, folder, source_dir, "一致"))
     return plan_rows
 
 
@@ -103,19 +118,19 @@ def main(argv=None):
     entries = read_registry(args.repo)
     rows = plan(args.repo, args.orca_home, entries, set(args.only))
 
-    unknown = sorted(set(args.only) - {name for name, _ in entries})
+    unknown = sorted(set(args.only) - {name for name, _, _ in entries})
     if unknown:
         print("登记表里没有这些 bot: %s" % "、".join(unknown), file=sys.stderr)
         return 2
 
     apply_changes = args.apply
     failed = False
-    for name, folder, state in rows:
+    for name, folder, source_dir, state in rows:
         if state == "待写入":
             if apply_changes:
                 try:
                     write_soul(
-                        soul_path(args.repo, folder),
+                        soul_path(args.repo, source_dir),
                         os.path.join(args.orca_home, "bots", folder, "SOUL.md"),
                     )
                 except OSError as error:
@@ -128,7 +143,7 @@ def main(argv=None):
         else:
             print("%s (%s): %s" % (name, folder, state))
 
-    if not apply_changes and any(state == "待写入" for _, _, state in rows):
+    if not apply_changes and any(state == "待写入" for _, _, _, state in rows):
         print("以上为演练结果。确认无误并经所有者批准后，加 --apply 写入。")
     return 1 if failed else 0
 

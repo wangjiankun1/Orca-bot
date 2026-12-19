@@ -1,4 +1,5 @@
-"""首席 bot 的定义放在仓库根目录的 chief/，而不是 bots/ 下。同步脚本要能找到它。"""
+"""首席 bot 的定义放在仓库根目录的 chief/，实机目录名由 Orca 决定，两者不一定相同。
+登记表用 source 字段写明定义在仓库的哪个位置。"""
 
 import os
 import subprocess
@@ -18,7 +19,10 @@ class ChiefLocationTests(unittest.TestCase):
         self.repo = os.path.join(self.tmp, "repo")
         self.orca = os.path.join(self.tmp, "orca")
         make_repo(self.repo, bots=[simple_bot("ioc-测试", "ioc-2")])
-        write(os.path.join(self.repo, "bots", "registry.yaml"), "bots:\n  - name: 首席\n    folder: chief\n")
+        write(
+            os.path.join(self.repo, "bots", "registry.yaml"),
+            "bots:\n  - name: 首席\n    folder: bot\n    source: chief\n",
+        )
         write(os.path.join(self.repo, "chief", "SOUL.md"), "# 首席\n\n管理 bot 团队。\n")
 
     def run_sync(self, *args):
@@ -31,14 +35,15 @@ class ChiefLocationTests(unittest.TestCase):
             env=env,
         )
 
-    def test_chief_soul_is_found_in_the_repo_root_chief_folder(self):
-        make_orca_home(self.orca, [("chief", "# 首席\n\n旧内容\n")])
+    def test_chief_definition_is_found_through_the_source_field(self):
+        make_orca_home(self.orca, [("bot", "# 首席\n\n旧内容\n")])
 
-        result = self.run_sync()
+        result = self.run_sync("--apply")
 
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("待写入", result.stdout)
-        self.assertNotIn("仓库缺少 SOUL.md", result.stdout)
+        self.assertIn("已写入", result.stdout)
+        with open(os.path.join(self.orca, "bots", "bot", "SOUL.md"), encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), "# 首席\n\n管理 bot 团队。\n")
 
 
 if __name__ == "__main__":

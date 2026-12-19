@@ -50,10 +50,10 @@ def inspect(repo, orca_home):
     rows = []
     problems = 0
     entries = read_registry(repo)
-    registered = {folder for _, folder in entries}
-    for name, folder in entries:
-        source = soul_path(repo, folder)
-        meta_path = os.path.join(repo, "bots", folder, "meta.yaml")
+    registered = {folder for _, folder, _ in entries}
+    for name, folder, source_dir in entries:
+        source = soul_path(repo, source_dir)
+        meta_path = os.path.join(repo, source_dir, "meta.yaml")
         target_dir = os.path.join(orca_home, "bots", folder)
         target = os.path.join(target_dir, "SOUL.md")
         on_machine = os.path.isfile(target)

@@ -30,9 +30,10 @@
    - **Project** → **Bound project**：选 `Orca-bot`。
    - **Look around**：关闭。
    - **Memory upkeep**：保持默认。
-8. 把 `chief/SOUL.md` 的内容发到首席 bot 的聊天里，告诉它：这是你的 SOUL.md，请用它替换现有的内容，并在聊天里复述 Never 一节的五条。
+8. 把首席 bot 在实机上的目录名回填到 `bots/registry.yaml` 的 `folder`。目录是 `C:\Users\<你>\.orca\bots\` 下新建的文件夹，名字由 Orca 决定，不一定是 `chief`。
+9. 经所有者批准后运行 `python scripts/sync.py --apply --only 首席`，把 `chief/SOUL.md` 写进它的目录。
 
-第 8 步是例外：首席 bot 的 SOUL.md 是它自己写入的，因为此时还没有别的 bot 能代劳。之后它的 SOUL.md 只能由你亲手修改。
+第 9 步是一次性的：此时还没有别的 bot 能代劳，所以由所有者在仓库里直接运行脚本。之后首席 bot 的 SOUL.md 只能由所有者亲手修改仓库里的文件，再经批准同步。
 
 ## 第 3 步：建多仓库项目 ioc
 
