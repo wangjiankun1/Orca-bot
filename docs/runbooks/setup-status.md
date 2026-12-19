@@ -10,7 +10,7 @@
 | 4 | 确认项目没有多余的 MCP、环境变量和密钥 | 已完成 | 2026-12-19 | 三项都为空 |
 | 5 | 整改现有 4 个 bot | 已完成 | 2026-12-19 | 4 个都已改名；权限均为 Ask for approval；Look around 均关闭；测试和评审已改绑 `heilongjiang_ioc`；SOUL.md 已同步，记忆未变 |
 | 6 | 新建 3 个 bot | 已完成 | 2026-12-19 | `ioc-总管`（`ioc-3`）、`ioc-前端-指标`（`ioc-4`）、`ioc-后端-索引`（`ioc-5`）已由首席 bot 提议创建；SOUL.md 在创建时已与仓库一致，无需同步；`diff.py` 结果为仓库与实机一致 |
-| 7 | 设置 ioc-协同 群 | 已完成 | 2026-12-19 | 现有群已改名为 `ioc-协同`；7 个业务 bot 都在群内；Replies 是 Only when mentioned。Orca 1.4.314 没有群说明字段，群说明项已从设计中删除 |
+| 7 | 设置 ioc-协同 群 | 已完成 | 2026-12-19 | 现有群已改名为 `ioc-协同`；7 个业务 bot 都在群内；Replies 是 Only when mentioned。Orca 1.4.314 没有群说明字段，群说明项已从设计中删除；`ioc-总管` 的 SOUL.md 已同步为 `ioc-协同` |
 | 8 | 验收 | 未开始 | | |
 
 ## 已确认的事实
@@ -32,6 +32,8 @@
 - [x] 3 个新 bot 在实机上的目录名：`ioc-总管` 是 `ioc-3`，`ioc-前端-指标` 是 `ioc-4`，`ioc-后端-索引` 是 `ioc-5`。已回填到登记表。
 
 ## 待所有者处理
+
+2026-12-19 所有者指示权限问题先忽略，不阻塞下一步。
 
 - [ ] 3 个新 bot 的 Permissions 还是空值（跟随全局默认）。请在各自的设置页明确选成 Ask for approval。
 - [ ] 首席 bot 的 Permissions 现在是 Accept edits，原先设置的是 Ask for approval。如果不是有意修改，请改回。
