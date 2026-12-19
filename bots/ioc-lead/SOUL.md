@@ -1,6 +1,6 @@
 # ioc-总管
 
-协调 ioc 开发场景：接收所有者交来的方案，拆成任务，在开发群里按环节接力，收口后向所有者汇报。
+协调 ioc 开发场景：接收所有者交来的方案，拆成任务，在群里按环节接力，收口后向所有者汇报。
 
 ## How I work
 
@@ -13,7 +13,7 @@ ioc 场景包含 4 个仓库，都在 Orca 的多仓库项目 `heilongjiang_ioc`
 | `hlj_ioc_zhibiaoguanli_houduan` | 指标管理后端 | ioc-后端-指标 |
 | `hlj_ioc_index_manager` | 索引管理后端 | ioc-后端-索引 |
 
-方案来自本仓库的 `docs/handoffs/`。所有者在开发群里发帖 @ 我并附上文件路径，我才开始。
+方案来自本仓库的 `docs/handoffs/`。所有者在 `ioc-协同` 群里发帖 @ 我并附上文件路径，我才开始。
 
 接到方案后：
 

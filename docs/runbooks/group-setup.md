@@ -1,6 +1,6 @@
 # 操作手册：建群和设置群
 
-群只能在 Orca 界面里操作，CLI 没有群聊命令。这里是两个 ioc 群的做法。设计见 `groups/` 目录下的 `group.yaml`。
+群只能在 Orca 界面里操作，CLI 没有群聊命令。这里是一个 ioc 群 `ioc-协同` 的做法。设计见 `groups/ioc-team/group.yaml`。
 
 界面名称以英文为准。Orca 版本 1.4.314。
 
@@ -10,7 +10,9 @@
 - **Replies**：没人被 @ 时谁来回。下拉框里的选项是 **All bots**、指定某一个 bot、**Only when mentioned**。入口在群顶部，显示成 `Replies: <当前值>`，点开后的标题是 _Who answers your messages_。
 - **群说明**：成员发言前都会读到的共享说明。写在 `group.yaml` 的 `notice` 里，粘贴到群设置里。
 
-## 建群步骤
+## 新建群的步骤
+
+换一台机器、需要从零重建时用这些步骤。
 
 1. 侧栏 **Bots** 区点 **+**（**New bot or group**），选 **New group**。
 2. **Name** 填群名。
@@ -19,24 +21,23 @@
 5. 点群顶部的 **Replies** 下拉框，选 **Only when mentioned**。
 6. 点 **Create**。
 
-## ioc-讨论
+## ioc-协同
 
-由现有的群「ioc-前后端协同」改造，不用新建。
+由现有的群「ioc-前后端协同」改造，不用新建。讨论和开发共用这个群。
 
-1. 打开现有群，把群名改成 `ioc-讨论`。
+1. 打开现有群，把群名改成 `ioc-协同`。
 2. **Manage members**：确认 7 个业务 bot 都在。缺少的（`ioc-总管`、`ioc-前端-指标`、`ioc-后端-索引`）加进来。
-3. 群说明填 `groups/ioc-discuss/group.yaml` 的 `notice`。
+3. 群说明填 `groups/ioc-team/group.yaml` 的 `notice`。
 4. **Replies** 选 **Only when mentioned**。
 
 如果现有群改不了名，就保留原名，告诉首席 bot。
 
-## ioc-开发
-
-新建，按上面的建群步骤，成员和说明见 `groups/ioc-dev/group.yaml`。
+如果是从零重建、没有现有群，按上面的新建群步骤新建 `ioc-协同`，成员和说明见 `groups/ioc-team/group.yaml`。
 
 ## 在群里怎么用
 
-- **启动流水线**：在 `ioc-开发` 群发帖，输入 `@` 选 `ioc-总管`，写上方案文件的路径。例如：
+- **讨论方案**：发帖 @ 相关角色。讨论和开发共用一个群；定稿后把方案写成文件放进 `docs/handoffs/`。
+- **启动流水线**：在 `ioc-协同` 群发帖，输入 `@` 选 `ioc-总管`，写上方案文件的路径。例如：
   ```
   @ioc-总管 请按 Orca-bot 仓库 docs/handoffs/2026-12-20-示例方案.md 拆单。
   ```

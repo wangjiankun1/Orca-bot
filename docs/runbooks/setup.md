@@ -84,7 +84,7 @@
 
 | 名字 | 一句话职责 | Bound project |
 |---|---|---|
-| `ioc-总管` | 协调 ioc 开发场景：拆单、在开发群里接力、收口汇报。不写代码。 | `heilongjiang_ioc` |
+| `ioc-总管` | 协调 ioc 开发场景：拆单、在群里接力、收口汇报。不写代码。 | `heilongjiang_ioc` |
 | `ioc-前端-指标` | 负责指标管理前端 hlj_ioc_zhibiaoguanli_qiandaun 的开发与自测。 | `hlj_ioc_zhibiaoguanli_qiandaun` |
 | `ioc-后端-索引` | 负责索引管理后端 hlj_ioc_index_manager 的开发，并维护接口契约。 | `hlj_ioc_index_manager` |
 
@@ -94,14 +94,14 @@
 2. 把实机上的目录名告诉首席 bot。查看方法：`orca bot list` 不显示目录名，目录是 `C:\Users\<你>\.orca\bots\` 下新出现的文件夹。
 3. 首席 bot 更新登记表，经你批准后用同步脚本写入 SOUL.md。
 
-## 第 7 步：建两个群
+## 第 7 步：设置 ioc-协同 群
 
-见 `group-setup.md`。
+见 `group-setup.md`。讨论和开发共用一个群，不新建第二个群。
 
 ## 第 8 步：验收
 
 1. 让首席 bot 给 7 个业务 bot 各发一组只读测试题，并让它们复述自己的 Never 条目。
-2. 在 `ioc-开发` 群里做一次空跑：用一个不需要改代码的小方案走一遍接力。
+2. 在 `ioc-协同` 群里做一次空跑：用一个不需要改代码的小方案走一遍接力。
 3. 首席 bot 运行 `python scripts/diff.py`，结果应该是"仓库与实机一致"。
 
 ## 中断后怎么继续

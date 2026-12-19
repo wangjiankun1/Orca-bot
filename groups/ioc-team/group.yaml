@@ -1,0 +1,22 @@
+# 群的设置只能在 Orca 界面里完成，本文件是设计记录，不是配置源。
+# 操作步骤见 docs/runbooks/group-setup.md
+name: ioc-协同
+purpose: >-
+  ioc 场景的统一入口。所有者在这里讨论方案，或附方案文件路径启动开发流水线。
+  讨论的产出写成文件放进 docs/handoffs/；实现时 @ioc-总管 拆单并按环节接力。
+  只读和出草稿的环节可以自动接力；会产生实际改动的环节，等所有者发帖启动。
+reply_mode: mentions        # 界面上的 Only when mentioned
+members:
+  - ioc-总管
+  - ioc-前端-专题
+  - ioc-前端-指标
+  - ioc-后端-指标
+  - ioc-后端-索引
+  - ioc-测试
+  - ioc-评审
+notice: >-
+  本群是 ioc 场景的统一入口，讨论和开发共用。讨论方案时 @ 相关角色，定稿后写成文件放进 Orca-bot 仓库的 docs/handoffs/，文件名用日期加主题。
+  启动实现时，所有者发帖 @ioc-总管 并附上方案路径。接口契约在各后端仓库的 docs/api-contract.md。
+  代码改动一律在 worker 的独立 worktree 里完成。完成后由 ioc-总管 汇报：做了什么、改了哪些文件、哪些还需要所有者决定。
+source: 由现有群「ioc-前后端协同」改名并调整成员；原讨论群和开发群合并为一个
+status: planned

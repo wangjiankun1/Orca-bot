@@ -26,10 +26,9 @@
 
 | 群 | 用途 | Replies |
 |---|---|---|
-| ioc-讨论 | 方案讨论、红蓝对抗 | Only when mentioned |
-| ioc-开发 | 流水线接力 | Only when mentioned |
+| ioc-协同 | 方案讨论、红蓝对抗、开发流水线接力 | Only when mentioned |
 
-讨论群的方案写成文件放进 `docs/handoffs/`，由所有者在开发群里 @ ioc-总管 启动实现。
+讨论和实现共用一个群。方案写成文件放进 `docs/handoffs/`，由所有者在群里 @ ioc-总管 启动实现。
 
 ## 暂未建立的角色
 

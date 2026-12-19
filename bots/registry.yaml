@@ -49,8 +49,5 @@ bots:
     status: active
 
 groups:
-  - name: ioc-讨论
-    folder: ioc-discuss
-
-  - name: ioc-开发
-    folder: ioc-dev
+  - name: ioc-协同
+    folder: ioc-team
