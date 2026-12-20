@@ -227,7 +227,7 @@ def sync_repo_lists(repo, scene, entries, repos, new_bot=None):
 def meta_text(name, rule_set, scene, project):
     return (
         "# 只能在 Orca 界面里由所有者修改的设置。本文件是记录，不是配置源。\n"
-        "name: %s\nagent: claude\npermission: ask            # Ask for approval\nrule_set: %s\nscene: %s\n"
+        "name: %s\nagent: claude\npermission: ask            # Ask for approval，创建时的默认值，所有者可以调整\nrule_set: %s\nscene: %s\n"
         "project: %s\nlook_around: off\nmemory_upkeep: default\nstatus: planned            # 创建并验收后改为 active\n"
     ) % (name, rule_set, scene, project)
 

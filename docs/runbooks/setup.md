@@ -26,7 +26,7 @@
 5. 如果对话框里有 **Link to a project**，选 `Orca-bot`。
 6. 点 **Create**。
 7. 打开首席 bot 的设置页，逐项确认：
-   - **Permissions**：选 **Ask for approval**。
+   - **Permissions**：默认选 **Ask for approval**，可以按需调整。
    - **Project** → **Bound project**：选 `Orca-bot`。
    - **Look around**：关闭。
    - **Memory upkeep**：保持默认。
@@ -71,7 +71,7 @@
 
 每个 bot 都要做：
 
-1. **Permissions**：确认是 **Ask for approval**。
+1. **Permissions**：默认是 **Ask for approval**，所有者可以按需调整。
 2. **Look around**：关闭。
 3. **Bound project**：按上表设置。
 4. 改名：找到 **Rename** 入口，改成上表的名字。找不到入口就保留原名，告诉首席 bot。
@@ -90,7 +90,7 @@
 
 每个 bot 创建后：
 
-1. 在设置页确认 **Permissions** 是 **Ask for approval**，**Look around** 关闭，**Bound project** 按上表。
+1. 在设置页设置 **Permissions**（默认 **Ask for approval**，可以按需调整），**Look around** 关闭，**Bound project** 按上表。
 2. 把实机上的目录名告诉首席 bot。查看方法：`orca bot list` 不显示目录名，目录是 `C:\Users\<你>\.orca\bots\` 下新出现的文件夹。
 3. 首席 bot 更新登记表，经你批准后用同步脚本写入 SOUL.md。
 

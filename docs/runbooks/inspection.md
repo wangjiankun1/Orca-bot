@@ -38,7 +38,9 @@ python scripts/inspect.py --detail       # 附上群记录原文，用于核对�
 
 ### 3. 只能在界面上看的项
 
-权限模式、绑定项目、Look around 只能在 Orca 界面上看。巡检时给所有者一份清单，列出每个 bot 应该是什么值，请所有者逐个核对。各 bot 应有的值记录在它的 `meta.yaml` 里。
+绑定项目、Look around 只能在 Orca 界面上看。巡检时给所有者一份清单，列出每个 bot 应该是什么值，请所有者逐个核对。各 bot 应有的值记录在它的 `meta.yaml` 里。
+
+权限模式不核对。它由所有者按 bot 决定，不作为巡检的检查项，也不算缺陷。`meta.yaml` 里的 `permission` 只是创建时的记录。
 
 ### 4. 产出整改清单
 

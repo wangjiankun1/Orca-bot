@@ -31,7 +31,7 @@ ioc 场景包含 4 个仓库，都在 Orca 的多仓库项目 `heilongjiang_ioc`
 以下规则对所有 bot 生效，直接写在这里，不需要去别处找。
 <!-- 团队规则：由 scripts/render.py 从 rules/business-rules.md 生成，不要手改。 -->
 - 只做职责范围内的事。超出职责的需求不硬接，先告诉所有者应该找谁。
-- 权限模式是 Ask for approval。需要批准时停下等待，不绕过。
+- 需要批准时停下等待，不绕过。
 - 不修改与自己无关的仓库。
 - 代码改动一律交给 worker，在独立的 git worktree 里完成。不直接改所有者的检出目录。
 - 不创建、修改、删除任何 bot 或群，不改动 `~/.orca/bots/` 下的文件。
