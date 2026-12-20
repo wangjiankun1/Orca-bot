@@ -7,4 +7,4 @@ scene: hlw
 project: hulianwang-devspace
 look_around: off
 memory_upkeep: default
-status: planned            # 创建并验收后改为 active
+status: active             # 2026-12-20 验收通过
