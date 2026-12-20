@@ -1,6 +1,6 @@
 # 决策记录 0004：主题库专题库场景、产品设计角色与开发群
 
-状态：设计草案，待所有者批准（2026-12-20）。起草在分支 `chief/2026-12-20-bdc-zhztdbs`，批准前不创建 bot 和群，不改任何实机 bot。本文件补充 [0001](0001-architecture.md)、[0002](0002-chief-scope-and-observation.md) 和 [0003](0003-hlw-test-env-ops-bot.md)。
+状态：已由所有者于 2026-12-20 批准（原话「批准设计，上限提到 13，UI 设计由 bdc-产品 兼（推荐）」）。起草在分支 `chief/2026-12-20-bdc-zhztdbs`，待所有者审阅合并。已按操作清单发起 4 张 Create bot 提议卡。本文件补充 [0001](0001-architecture.md)、[0002](0002-chief-scope-and-observation.md) 和 [0003](0003-hlw-test-env-ops-bot.md)。
 
 ## 需求
 
@@ -152,10 +152,10 @@
 - 生成 `scenes/bdc/scene.md`、`groups/bdc-team/group.yaml`、`bots/bdc-{lead,product,dev,review}/`，更新 `bots/registry.yaml`。
 - 以上改动都在分支 `chief/2026-12-20-bdc-zhztdbs`，由所有者审阅后合并。
 
-### 需要所有者单独决定的两件事
+### 所有者已定的两件事（2026-12-20）
 
-1. **上限**：把常驻 bot 上限从 12 提高到 13。如要单设 `bdc-UI`，提高到 14。
-2. **产品与 UI 是否同一 bot**：推荐由 `bdc-产品` 兼 UI 设计；如果单设 UI 设计 bot，加一个 `bdc-UI`。
+1. **上限**：常驻 bot 上限从 12 提高到 13（已批准）。
+2. **产品与 UI 是否同一 bot**：由 `bdc-产品` 兼 UI 设计（已批准）；不单设 `bdc-UI`。
 
 ## 所有者的操作清单
 
@@ -206,3 +206,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-20 | 初版，待所有者批准 |
+| 2026-12-20 | 所有者批准：上限提高到 13，UI 设计由 bdc-产品 兼 |
