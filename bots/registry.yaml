@@ -47,8 +47,9 @@ bots:
     folder: rv
     source: bots/rv
     status: active
+  # ---- 互联网测试环境场景 ----
   - name: hlw-运维
-    folder: hlw-ops
+    folder: hlw
     source: bots/hlw-ops
     status: planned
 
