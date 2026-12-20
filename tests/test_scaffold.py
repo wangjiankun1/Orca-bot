@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 SCAFFOLD = os.path.join(SCRIPTS, "scaffold.py")
 RULES = "[all] 所有人都要遵守。\n[all!lead] 出了问题交给 {{lead}}。\n"
-FOLDERS = ["demo-lead", "demo-be", "demo-fe", "demo-qa", "demo-rv"]
+FOLDERS = ["demo-lead", "demo-pd", "demo-be", "demo-fe", "demo-qa", "demo-rv"]
 CHIEF_SOUL = "# 首席\n\n管理所有者的 bot 团队。\n\n## Never\n\n- 不改自己的红线。\n"
 
 
@@ -53,6 +53,7 @@ class ScaffoldTests(unittest.TestCase):
         results = [
             self.init(),
             self.add("lead", "demo-总管", "demo-lead"),
+            self.add("product", "demo-产品", "demo-pd"),
             self.add("dev", "demo-后端", "demo-be", "--repo", "svc-api", "--repo-label", "接口服务", "--owns-contract"),
             self.add("dev", "demo-前端", "demo-fe", "--repo", "web-app", "--contract-from", "svc-api"),
             self.add("test", "demo-测试", "demo-qa"),
@@ -79,6 +80,8 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("| `web-app` | web-app | demo-前端 |", read(self.repo, "bots/demo-lead/SOUL.md"))
         self.assertIn("- 场景包含 2 个仓库：`svc-api`、`web-app`。", read(self.repo, "bots/demo-qa/SOUL.md"))
         self.assertIn("rule_set: readonly\nscene: demo\n", read(self.repo, "bots/demo-rv/meta.yaml"))
+        self.assertIn("rule_set: product\nscene: demo\n", read(self.repo, "bots/demo-pd/meta.yaml"))
+        self.assertIn("  - demo-产品\n", read(self.repo, "groups/demo-team/group.yaml"))
         self.assertIn("name: demo-评审\n    folder: demo-rv\n    source: bots/demo-rv\n    status: planned", read(self.repo, "bots/registry.yaml"))
         self.assertIn("  - demo-评审\n", read(self.repo, "groups/demo-team/group.yaml"))
         scene = read(self.repo, "scenes/demo/scene.md")
@@ -89,7 +92,7 @@ class ScaffoldTests(unittest.TestCase):
         make_orca_home(self.orca, [(folder, read(self.repo, "bots/" + folder + "/SOUL.md")) for folder in FOLDERS])
         rendered = run(os.path.join(SCRIPTS, "render.py"), "--repo", self.repo)
         diff = run(os.path.join(SCRIPTS, "diff.py"), "--repo", self.repo, "--orca-home", self.orca)
-        self.assertEqual(rendered.stdout.count("一致"), 5, rendered.stdout)
+        self.assertEqual(rendered.stdout.count("一致"), 6, rendered.stdout)
         self.assertEqual(diff.returncode, 0, diff.stdout)
 
     def test_a_bot_cannot_be_added_before_its_lead(self):

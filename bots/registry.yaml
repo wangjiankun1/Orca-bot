@@ -52,7 +52,25 @@ bots:
     folder: hlw
     source: bots/hlw-ops
     status: active
+  - name: bdc-总管
+    folder: bdc-lead
+    source: bots/bdc-lead
+    status: planned
+  - name: bdc-产品
+    folder: bdc-product
+    source: bots/bdc-product
+    status: planned
+  - name: bdc-开发
+    folder: bdc-dev
+    source: bots/bdc-dev
+    status: planned
+  - name: bdc-评审
+    folder: bdc-review
+    source: bots/bdc-review
+    status: planned
 
 groups:
   - name: ioc-协同
     folder: ioc-team
+  - name: bdc-协同
+    folder: bdc-team

@@ -14,6 +14,7 @@
 ```
 python scripts/scaffold.py init --scene <短名> --name <场景显示名> (--group <群名> | --no-group) [--repo-root <仓库路径前缀>] [--project <Orca 项目名>]
 python scripts/scaffold.py add  --scene <短名> --role lead   --name <短名>-总管 --dir <仓库目录名> [--project <Orca 项目名>]
+python scripts/scaffold.py add  --scene <短名> --role product --name <短名>-产品 --dir <仓库目录名> [--project <Orca 项目名>]
 python scripts/scaffold.py add  --scene <短名> --role dev    --name <短名>-<角色> --dir <仓库目录名> --repo <仓库名> [--repo-label <用途>] [--stack <技术栈>] [--selftest <自测命令>] [--owns-contract] [--contract-from <提供契约的仓库>]
 python scripts/scaffold.py add  --scene <短名> --role test   --name <短名>-测试 --dir <仓库目录名>
 python scripts/scaffold.py add  --scene <短名> --role review --name <短名>-评审 --dir <仓库目录名>
@@ -23,7 +24,8 @@ python scripts/scaffold.py add  --scene <短名> --role ops    --name <短名>-�
 - 默认只演练，打印会生成和改动哪些文件；加 `--apply` 才写入仓库。
 - 生成的文件都带 `status: planned`。所有者在卡片上点了 Create bot、群建好、验收通过之后，再把状态改成 `active`。实机上还没有的 planned bot，`scripts/diff.py` 报告为"已登记，尚未创建"，不算问题。
 - `--dir` 是仓库里的定义目录名。实机目录名由 Orca 在建 bot 时决定，登记表里先写成和 `--dir` 相同，建完后回填。
-- 先加总管，再加其他角色：开发、测试、评审的 SOUL.md 里要写总管的名字。
+- 先加总管，再加其他角色：产品、开发、测试、评审的 SOUL.md 里要写总管的名字。
+- 产品设计（product）需要总管，规则组 `product` 在通用规则之外加两条：按需求基准出草案、定稿前只出草案；它不写业务仓库代码。
 - 运维（ops）不需要总管，也不进群。用 `--no-group` 立项的场景不建群，只能加运维类的 bot；运维类的 bot 要用 `--repo` 指定放部署脚本和台账的工作仓库。
 - 带仓库的开发 bot 加进来之后，脚本会把仓库表同步到总管和测试的 SOUL.md，来源是场景档案里的仓库表。
 - 团队规则块由 `scripts/render.py` 从 `rules/business-rules.md` 生成，不要手改。
