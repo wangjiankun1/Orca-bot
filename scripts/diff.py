@@ -9,6 +9,7 @@
 检查四类差异:
   漂移       仓库和实机都有这个 bot，但 SOUL.md 内容不同
   实机缺失   仓库登记了，实机的 ~/.orca/bots/ 下没有对应目录
+  尚未创建   登记表里 status 是 planned、实机还没有这个 bot；不算问题
   未登记     实机上有带 SOUL.md 的目录，仓库登记表里没有（群聊目录没有 SOUL.md，不计）
   规则块     业务 bot 的 SOUL.md 里生成的团队规则，与 rules/business-rules.md 不一致
 
@@ -39,12 +40,12 @@ def find_unregistered(repo, orca_home, registered):
     return sorted(names)
 
 
-def archived_status(meta_text):
-    """从 meta.yaml 里读 status。只认 "status: archived" 这一种写法。"""
+def meta_status(meta_text):
+    """从 meta.yaml 里读 status，例如 planned、active、archived。没有这一行时返回空串。"""
     for line in meta_text.splitlines():
         stripped = line.strip()
         if stripped.startswith("status:"):
-            return stripped.split(":", 1)[1].strip().strip("\"'")
+            return stripped.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
     return ""
 
 
@@ -74,9 +75,12 @@ def inspect(repo, orca_home):
         target_dir = os.path.join(orca_home, "bots", folder)
         target = os.path.join(target_dir, "SOUL.md")
         on_machine = os.path.isfile(target)
-        archived = os.path.isfile(meta_path) and archived_status(read_text(meta_path)) == "archived"
+        status = meta_status(read_text(meta_path)) if os.path.isfile(meta_path) else ""
+        archived = status == "archived"
         if archived and not on_machine:
             rows.append("%s (%s): 已归档，实机已无" % (name, folder))
+        elif status == "planned" and not on_machine:
+            rows.append("%s (%s): 已登记，尚未创建" % (name, folder))
         elif archived and on_machine:
             if os.path.isfile(source) and same_text(read_text(source), read_text(target)):
                 rows.append("%s (%s): 已归档，但实机仍在" % (name, folder))

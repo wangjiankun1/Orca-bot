@@ -9,8 +9,8 @@
   python scripts/render.py --apply              写入仓库里的 SOUL.md
   python scripts/render.py --apply --only 名字  只生成一个 bot
 
-每个业务 bot 的 meta.yaml 里写 rule_set（lead、dev 或 readonly，决定它取哪些带标记的行）和 scene（所在场景）。
-规则里的 {{lead}} 会替换成同一场景里总管的显示名。
+每个业务 bot 的 meta.yaml 里写 rule_set（lead、dev、readonly 或 ops，决定它取哪些带标记的行）和 scene（所在场景）。
+规则里的 {{lead}} 会替换成同一场景里总管的显示名；所用规则里不含 {{lead}} 的角色组，在没有总管的场景里也能生成。
 """
 
 import argparse
@@ -25,7 +25,7 @@ RULES_FILE = os.path.join("rules", "business-rules.md")
 HEADING = "## 团队规则"
 START = "<!-- 团队规则：由 scripts/render.py 从 rules/business-rules.md 生成，不要手改。 -->"
 END = "<!-- 团队规则结束 -->"
-VALID_SETS = ("lead", "dev", "readonly")
+VALID_SETS = ("lead", "dev", "readonly", "ops")
 
 
 def parse_rules(text):
@@ -101,13 +101,21 @@ def lead_name(repo, scene, entries):
     return ""
 
 
+def needs_lead(repo, rule_set):
+    """这个角色组适用的规则里是否用到 {{lead}}。用到的角色组在没有总管的场景里不能生成。"""
+    path = os.path.join(repo, RULES_FILE)
+    if not os.path.isfile(path):
+        return True
+    return any("{{lead}}" in text for tags, text in parse_rules(read_text(path)) if applies(tags, rule_set))
+
+
 def expected_block(repo, source_dir, entries):
     """这个 bot 应有的规则块。返回 (规则块, 问题描述)。"""
     meta, problem = read_meta(repo, source_dir)
     if problem:
         return None, problem
     lead = lead_name(repo, meta["scene"], entries)
-    if not lead:
+    if not lead and needs_lead(repo, meta["rule_set"]):
         return None, "场景 %s 里没有总管" % meta["scene"]
     block = render_block(repo, meta["rule_set"], lead)
     if block is None:

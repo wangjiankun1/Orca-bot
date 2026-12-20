@@ -5,10 +5,11 @@
 只处理仓库里的文件。实机目录由 sync.py 负责同步；建 bot 和建群仍由所有者在界面上完成。
 
 用法:
-  python scripts/scaffold.py init --scene <短名> --name <场景显示名> --group <群名> [--repo-root <路径前缀>] [--project <Orca 项目名>]
-  python scripts/scaffold.py add --scene <短名> --role lead|dev|test|review --name <显示名> --dir <仓库目录名> [其他选项]
+  python scripts/scaffold.py init --scene <短名> --name <场景显示名> (--group <群名> | --no-group) [--repo-root <路径前缀>] [--project <Orca 项目名>]
+  python scripts/scaffold.py add --scene <短名> --role lead|dev|test|review|ops --name <显示名> --dir <仓库目录名> [其他选项]
 
-init 生成场景档案 scenes/<短名>/scene.md、群设计 groups/<短名>-team/group.yaml，并在登记表里登记群。
+init 生成场景档案 scenes/<短名>/scene.md；带 --group 时还生成群设计 groups/<短名>-team/group.yaml，并在登记表里登记群。
+带 --no-group 的场景不建群，只能加运维类（ops）的 bot。
 add 生成 bots/<目录名>/SOUL.md 和 meta.yaml，把 bot 加进登记表和群成员；带 --repo 时更新场景档案里的仓库表，
 并把仓库表同步到总管和测试的 SOUL.md。生成的 bot 一律是 status: planned。
 模板在 templates/ 下，占位符写成 {{名字}}。
@@ -25,7 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render  # noqa: E402
 from sync import read_registry, read_text, soul_path  # noqa: E402
 
-ROLE_RULE_SET = {"lead": "lead", "dev": "dev", "test": "readonly", "review": "readonly"}
+ROLE_RULE_SET = {"lead": "lead", "dev": "dev", "test": "readonly", "review": "readonly", "ops": "ops"}
+LEADLESS_ROLES = {"ops"}  # 不需要总管、也不进群的角色
 TABLE_START = "<!-- 仓库表开始 -->"
 TABLE_END = "<!-- 仓库表结束 -->"
 LIST_START = "<!-- 仓库清单开始 -->"
@@ -33,6 +35,15 @@ LIST_END = "<!-- 仓库清单结束 -->"
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 REPO_ROW = re.compile(r"^\| `([^`]+)` \| ([^|]*) \| ([^|]*) \| ([^|]*) \|\s*$")
 BLANK_ROW = "（待填）"
+GROUP_SECTION = (
+    "| 群 | 用途 | Replies |\n|---|---|---|\n| %s | 讨论业务方案并启动实现 | Only when mentioned |\n\n"
+    "业务方案在群里形成：所有者发帖提需求，相关 bot 讨论，%s 汇总并请所有者确认后拆单，接任务时建事项。"
+    "所有者在群里做出的、会改变某个 bot 做法的决定，由首席在巡检时对照它的记忆和 SOUL.md，提出升格建议。"
+)
+NO_GROUP_SECTION = (
+    "这个场景不建群。所有者直接在 bot 的聊天里交办；其他场景的总管用 `orca orchestration send --type handoff` 提请求。"
+    "会产生实际改动的操作，由所有者在它的聊天里批准。"
+)
 
 
 def fill(text, mapping):
@@ -65,11 +76,12 @@ def scene_path(repo, scene):
 
 
 def scene_info_text(text):
+    """场景的显示名和群名。不建群的场景，群名是空串。"""
     match = re.search(r"(?m)^# (.+?) 场景档案$", text)
     group = re.search(r"(?m)^\| ([^|]+?) \| 讨论业务方案", text)
-    if not match or not group:
+    if not match:
         raise SystemExit("场景档案的格式不对")
-    return match.group(1), group.group(1)
+    return match.group(1), group.group(1) if group else ""
 
 
 def scene_info(repo, scene):
@@ -236,17 +248,17 @@ def cmd_init(repo, args, apply_changes):
     if os.path.exists(os.path.join(repo, "scenes", args.scene)) or os.path.exists(os.path.join(repo, "groups", args.scene + "-team")):
         raise SystemExit("场景 %s 已经立项过" % args.scene)
     today = datetime.date.today().isoformat()
-    project_note = "Orca 的多仓库项目 `%s`。" % args.project if args.project else "Orca 的多仓库项目待建，见操作清单。"
+    project_note = "在 Orca 里是项目 `%s`。" % args.project if args.project else "Orca 的项目待建，见操作清单。"
+    section = NO_GROUP_SECTION if args.no_group else GROUP_SECTION % (args.group, args.scene + "-总管")
     scene = fill(read_template(repo, "scene.md"), {
-        "scene_name": args.name, "scene": args.scene, "group": args.group, "date": today,
+        "scene_name": args.name, "scene": args.scene, "date": today, "group_section": section,
         "repo_root": args.repo_root or BLANK_ROW, "project_note": project_note,
     })
-    group = fill(read_template(repo, "group.yaml"), {"group": args.group, "scene_name": args.name, "lead": args.scene + "-总管"})
-    plan = [
-        (scene_path(repo, args.scene), scene, "生成"),
-        (os.path.join(repo, "groups", args.scene + "-team", "group.yaml"), group, "生成"),
-        (os.path.join(repo, "bots", "registry.yaml"), registry_with_group(repo, args.group, args.scene + "-team"), "更新"),
-    ]
+    plan = [(scene_path(repo, args.scene), scene, "生成")]
+    if not args.no_group:
+        group = fill(read_template(repo, "group.yaml"), {"group": args.group, "scene_name": args.name, "lead": args.scene + "-总管"})
+        plan.append((os.path.join(repo, "groups", args.scene + "-team", "group.yaml"), group, "生成"))
+        plan.append((os.path.join(repo, "bots", "registry.yaml"), registry_with_group(repo, args.group, args.scene + "-team"), "更新"))
     finish(repo, plan, apply_changes)
 
 
@@ -263,10 +275,19 @@ def cmd_add(repo, args, apply_changes):
         lead = args.name
     else:
         lead = lead_of(scene_bots(repo, args.scene, entries))
-        if not lead:
+        if not lead and args.role not in LEADLESS_ROLES:
             raise SystemExit("场景 %s 里还没有总管，先添加总管" % args.scene)
+    if not group and args.role not in LEADLESS_ROLES:
+        raise SystemExit("场景 %s 没有群，只能加运维类（ops）的 bot" % args.scene)
 
     mapping = {"name": args.name, "scene": args.scene, "scene_name": scene_name, "group": group, "lead": lead}
+    if args.role == "ops":
+        if not args.repo or not args.server_info_file:
+            raise SystemExit("运维类 bot 要用 --repo 指定工作仓库，用 --server-info-file 指定服务器信息文件")
+        mapping.update({
+            "repo": args.repo, "server_info": args.server_info_file,
+            "purpose": args.purpose or "管理%s：核查测试资源，按需部署组件并做日常运维。" % scene_name,
+        })
     if args.role == "dev":
         repo_name = args.repo or BLANK_ROW
         label = args.repo_label or repo_name
@@ -323,13 +344,14 @@ def main(argv=None):
                         help="仓库根目录；默认按脚本位置推算")
     parser.add_argument("--apply", action="store_true", help="真正写入；不加则只演练")
     commands = parser.add_subparsers(dest="command", required=True)
-    init = commands.add_parser("init", help="立项：生成场景档案和群设计")
+    init = commands.add_parser("init", help="立项：生成场景档案，以及群设计（不建群时跳过）")
     init.add_argument("--apply", action="store_true", default=argparse.SUPPRESS, help="真正写入；不加则只演练")
     init.add_argument("--scene", required=True, help="场景短名，用作目录名和 bot 名字的前缀")
     init.add_argument("--name", required=True, help="场景显示名")
-    init.add_argument("--group", required=True, help="群名")
+    init.add_argument("--group", help="群名；与 --no-group 二选一")
+    init.add_argument("--no-group", action="store_true", help="这个场景不建群，例如只有一个运维 bot 的场景")
     init.add_argument("--repo-root", help="仓库的本地路径前缀")
-    init.add_argument("--project", help="Orca 里的多仓库项目名；还没建就不填")
+    init.add_argument("--project", help="Orca 里的项目名；还没建就不填")
     add = commands.add_parser("add", help="按角色原型加一个 bot")
     add.add_argument("--apply", action="store_true", default=argparse.SUPPRESS, help="真正写入；不加则只演练")
     add.add_argument("--scene", required=True)
@@ -337,14 +359,17 @@ def main(argv=None):
     add.add_argument("--name", required=True, help="显示名，以场景短名开头")
     add.add_argument("--dir", required=True, help="仓库里的定义目录名")
     add.add_argument("--project", help="绑定的 Orca 项目")
-    add.add_argument("--purpose", help="开发类：第一段的职责说明，不填则按仓库名生成")
-    add.add_argument("--repo", help="开发类：负责的仓库名")
+    add.add_argument("--purpose", help="开发类和运维类：第一段的职责说明，不填则按默认生成")
+    add.add_argument("--repo", help="开发类：负责的仓库名；运维类：放部署脚本和台账的工作仓库")
+    add.add_argument("--server-info-file", help="运维类：仓库里不提交的服务器信息文件名")
     add.add_argument("--repo-label", help="开发类：仓库的用途")
     add.add_argument("--stack", default="待上岗调研后确认", help="开发类：技术栈")
     add.add_argument("--selftest", default="项目自带的构建和测试", help="开发类：自测命令")
     add.add_argument("--owns-contract", action="store_true", help="开发类：这个后端仓库维护接口契约")
     add.add_argument("--contract-from", help="开发类：依赖哪个仓库提供的契约")
     args = parser.parse_args(argv)
+    if args.command == "init" and not args.no_group and not args.group:
+        parser.error("init 要用 --group 指定群名，或用 --no-group 说明不建群")
     if args.command == "init":
         cmd_init(args.repo_dir, args, args.apply)
     else:

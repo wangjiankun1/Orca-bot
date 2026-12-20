@@ -47,6 +47,10 @@ bots:
     folder: rv
     source: bots/rv
     status: active
+  - name: hlw-运维
+    folder: hlw-ops
+    source: bots/hlw-ops
+    status: planned
 
 groups:
   - name: ioc-协同

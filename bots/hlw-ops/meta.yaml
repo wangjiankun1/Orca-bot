@@ -1,0 +1,10 @@
+# 只能在 Orca 界面里由所有者修改的设置。本文件是记录，不是配置源。
+name: hlw-运维
+agent: claude
+permission: ask            # Ask for approval，创建时的默认值，所有者可以调整
+rule_set: ops
+scene: hlw
+project: hulianwang-devspace
+look_around: off
+memory_upkeep: default
+status: planned            # 创建并验收后改为 active

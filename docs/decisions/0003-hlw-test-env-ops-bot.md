@@ -1,6 +1,6 @@
 # 决策记录 0003：互联网测试环境场景与运维 bot
 
-状态：待所有者批准。2026-12-20 由首席起草。做法、名字和请求入口三项已由所有者选定，本文件等所有者审阅。本文件补充 [0001](0001-architecture.md) 和 [0002](0002-chief-scope-and-observation.md)，也是场景模具第一次用于新场景。
+状态：设计已由所有者于 2026-12-20 批准，起草的改动在分支 `chief/2026-12-20-hlw-ops` 上等所有者审阅合并。本文件补充 [0001](0001-architecture.md) 和 [0002](0002-chief-scope-and-observation.md)，也是场景模具第一次用于新场景。
 
 ## 需求
 
@@ -128,9 +128,9 @@
 
 - 新增角色原型 `templates/角色原型/ops.md`。
 - `rules/business-rules.md` 增加规则组 `ops`，写入三条规定：改动服务器前先经所有者批准；口令的读法；发现测试环境有问题时告诉所有者，并通知正在使用它的场景总管。现有的"出了问题交给场景总管"一条对运维不适用，把它排除。
-- 脚本支持 `ops` 规则组，支持没有总管、没有群的场景。涉及 `scripts/render.py` 和 `scripts/scaffold.py`，必要时还有 `scripts/diff.py` 和 `scripts/sync.py`。
+- 总管的那句请求入口写进 `rules/business-rules.md` 的 `[lead]` 组，由脚本生成到总管的 SOUL.md，总管的角色原型不用改。
+- 脚本支持 `ops` 规则组，支持没有总管、没有群的场景。涉及 `scripts/render.py`、`scripts/scaffold.py` 和 `scripts/diff.py`（`diff.py` 把实机上还没有的 `planned` bot 报告为"已登记，尚未创建"，不算问题）。
 - `templates/数量上限.md` 加一行，并写明运维类场景按"一个测试环境一个运维 bot"配置。
-- 总管的原型和 `ioc-总管` 的 SOUL.md 各加一句，说明怎么向 `hlw-运维` 提请求。
 - 生成 `scenes/hlw/scene.md`、`bots/hlw-ops/SOUL.md` 和 `meta.yaml`，在登记表里登记。
 
 这些改动只涉及 Orca-bot 仓库，放在 `chief/` 分支上，由所有者审阅后合并。对 ioc 场景的影响只有 `ioc-总管` 的 SOUL.md 多一句话，其余 6 个 ioc bot 的定义不变。
@@ -185,3 +185,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-20 | 初版，待所有者批准 |
+| 2026-12-20 | 所有者批准设计；在 `chief/2026-12-20-hlw-ops` 上完成起草，待审阅合并 |
