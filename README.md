@@ -22,6 +22,11 @@ groups/                  每个群的设计
   ioc-team/group.yaml     ioc-协同 群（讨论和开发共用）
 scenes/                  每个场景的档案，由首席维护
   ioc/scene.md            仓库与负责人、按接口记的契约归属、现状
+templates/               场景模具：新场景立项和起草时用
+  立项问卷.md              向所有者问清新场景的情况，并对照准入标准
+  角色原型/               总管、开发、测试、评审的 SOUL 骨架
+  scene.md、group.yaml    场景档案和群设计的模板
+  数量上限.md              每个场景建几个 bot、全团队的上限
 rules/
   team-rules.md           团队规则的说明，给首席看
   business-rules.md       业务 bot 团队规则的唯一来源
@@ -30,6 +35,7 @@ scripts/
   render.py               把 business-rules.md 生成到各业务 bot 的 SOUL.md，默认只演练
   diff.py                 比对仓库与实机、规则块与单一来源，供巡检用
   inspect.py              巡检用的只读数据收集
+  scaffold.py             用场景模具为新场景生成初始文件，默认只演练
 tests/                   脚本的测试
 docs/
   decisions/              为什么这样设计
@@ -44,6 +50,8 @@ docs/
 
 - **有新需求**（新场景、新 bot、新群、修改设计）：告诉首席。它记录需求，对照准入标准给出建议，设计好后请你审批。审批之前它不创建任何东西。
 - **巡检**：每周一次，或你觉得不对时说一句"巡检某个场景"。首席运行 `python scripts/inspect.py`，对照 `docs/runbooks/inspection.md` 的 8 条判据给出整改清单，你批准哪项就改哪项。
+
+有新场景时，首席按 `templates/立项问卷.md` 向你问清情况，用 `python scripts/scaffold.py` 生成场景档案、群设计和各角色的 SOUL.md，再请你审批。
 
 业务 bot 不主动联系首席，也不读这个仓库。它们发现设计有问题时，只告诉你。
 

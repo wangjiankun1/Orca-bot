@@ -3,6 +3,7 @@ name: ioc-前端-专题
 agent: claude
 permission: ask            # Ask for approval
 rule_set: dev
+scene: ioc
 project: hlj_ioc_zhuantiyingyonggoujian_qd
 look_around: off
 memory_upkeep: default

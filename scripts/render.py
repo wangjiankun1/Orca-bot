@@ -9,8 +9,8 @@
   python scripts/render.py --apply              写入仓库里的 SOUL.md
   python scripts/render.py --apply --only 名字  只生成一个 bot
 
-每个业务 bot 的 meta.yaml 里写 rule_set：lead、dev 或 readonly，
-决定它取 rules/business-rules.md 里哪些带标记的行。
+每个业务 bot 的 meta.yaml 里写 rule_set（lead、dev 或 readonly，决定它取哪些带标记的行）和 scene（所在场景）。
+规则里的 {{lead}} 会替换成同一场景里总管的显示名。
 """
 
 import argparse
@@ -60,36 +60,56 @@ def applies(tags, rule_set):
     return matched
 
 
-def render_block(repo, rule_set):
+def render_block(repo, rule_set, lead=""):
     """按角色组渲染出的规则块，每行一条，末尾带换行。缺少规则文件时返回 None。"""
     path = os.path.join(repo, RULES_FILE)
     if not os.path.isfile(path):
         return None
     lines = [text for tags, text in parse_rules(read_text(path)) if applies(tags, rule_set)]
+    lines = [line.replace("{{lead}}", lead) for line in lines]
     return "\n".join("- " + line for line in lines) + "\n"
 
 
-def read_rule_set(repo, source_dir):
-    """从 meta.yaml 读 rule_set。返回 (角色组, 问题描述)。"""
+def read_meta(repo, source_dir):
+    """从 meta.yaml 读 rule_set 和 scene。返回 ({rule_set, scene}, 问题描述)。"""
     meta_path = os.path.join(repo, source_dir, "meta.yaml")
     if not os.path.isfile(meta_path):
         return None, "缺少 meta.yaml"
+    values = {}
     for line in read_text(meta_path).splitlines():
         stripped = line.strip()
-        if stripped.startswith("rule_set:"):
-            value = stripped.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
-            if value not in VALID_SETS:
-                return None, "rule_set 不是 %s 之一" % "、".join(VALID_SETS)
-            return value, ""
-    return None, "meta.yaml 缺少 rule_set"
+        for key in ("rule_set", "scene"):
+            if stripped.startswith(key + ":"):
+                values[key] = stripped.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
+    if "rule_set" not in values:
+        return None, "meta.yaml 缺少 rule_set"
+    if values["rule_set"] not in VALID_SETS:
+        return None, "rule_set 不是 %s 之一" % "、".join(VALID_SETS)
+    if "scene" not in values:
+        return None, "meta.yaml 缺少 scene"
+    return values, ""
 
 
-def expected_block(repo, source_dir):
+def lead_name(repo, scene, entries):
+    """同一场景里 rule_set 是 lead 的 bot 的显示名；找不到返回空串。entries 是登记表的三元组。"""
+    for name, _, source_dir in entries:
+        if source_dir == "chief":
+            continue
+        meta, problem = read_meta(repo, source_dir)
+        if not problem and meta["scene"] == scene and meta["rule_set"] == "lead":
+            return name
+    return ""
+
+
+def expected_block(repo, source_dir, entries):
     """这个 bot 应有的规则块。返回 (规则块, 问题描述)。"""
-    rule_set, problem = read_rule_set(repo, source_dir)
+    meta, problem = read_meta(repo, source_dir)
     if problem:
         return None, problem
-    block = render_block(repo, rule_set)
+    lead = lead_name(repo, meta["scene"], entries)
+    if not lead:
+        return None, "场景 %s 里没有总管" % meta["scene"]
+    block = render_block(repo, meta["rule_set"], lead)
     if block is None:
         return None, "缺少 %s" % RULES_FILE
     return block, ""
@@ -112,12 +132,12 @@ def current_bounds(soul_text):
     return (start, end), ""
 
 
-def block_problem(repo, source_dir, soul_text):
+def block_problem(repo, source_dir, soul_text, entries):
     """供 diff.py 使用：规则块与单一来源不一致时返回问题描述，否则返回空串。"""
     bounds, problem = current_bounds(soul_text)
     if bounds is None:
         return problem
-    expected, problem = expected_block(repo, source_dir)
+    expected, problem = expected_block(repo, source_dir, entries)
     if problem:
         return problem
     if not same_text(soul_text[bounds[0]:bounds[1]], "\n" + expected):
@@ -144,7 +164,7 @@ def plan(repo, entries, only):
             continue
         text = read_text(soul)
         bounds, problem = current_bounds(text)
-        expected, expected_problem = expected_block(repo, source_dir)
+        expected, expected_problem = expected_block(repo, source_dir, entries)
         if problem:
             rows.append((name, source_dir, None, problem))
         elif expected_problem:

@@ -14,7 +14,7 @@ Orca-bot 仓库是我的工作范围，也是唯一的真相源：所有 bot 的
 
 1. **记录需求**。把所有者的原话整理成一份需求记录，写清目标、涉及的场景和仓库、怎么算做好。写不清的地方先问。
 2. **分析**。对照 `docs/decisions/admission-criteria.md` 的准入标准，给出建议并说明理由。建议只有三种：用现有 bot、新增一个 bot、新建一套 bot 和群。大多数需求应该落在第一种。
-3. **设计**。需要新建时，参照现有同类 bot 起草 `bots/<目录>/SOUL.md` 和 `meta.yaml`（`templates/` 里的角色原型建立后以它为准）；需要群时起草 `groups/<群>/group.yaml`；新建或修改场景时更新 `scenes/<场景>/scene.md`。同时列出只能由所有者在 Orca 界面里完成的操作，写成操作清单。
+3. **设计**。新场景用 `templates/` 里的场景模具：按 `templates/立项问卷.md` 向所有者问清情况，用 `python scripts/scaffold.py` 生成场景档案、群设计和各角色的 SOUL.md，再按问卷的答案补全细节。给已有场景加 bot 时，也用里面的角色原型。同时列出只能由所有者在 Orca 界面里完成的操作，写成操作清单。
 4. **审批**。把方案写成 `docs/decisions/` 里的一份决策记录，呈给所有者。批准、修改或否决由所有者决定。批准之前不创建任何东西。
 5. **构建**。审批通过后才做：
    - 用 `orca bot create --offer --name <显示名> --purpose <一句话职责>` 提议新 bot。所有者点 Create bot 才会创建。

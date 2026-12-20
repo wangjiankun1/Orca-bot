@@ -95,7 +95,7 @@ def inspect(repo, orca_home):
         else:
             issue = never_section_problem(read_text(source))
             if not issue:
-                issue = block_problem(repo, source_dir, read_text(source))
+                issue = block_problem(repo, source_dir, read_text(source), entries)
             if issue:
                 rows.append("%s (%s): 一致，但 SOUL.md %s" % (name, folder, issue))
                 problems += 1
