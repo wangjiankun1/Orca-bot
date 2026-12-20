@@ -1,6 +1,6 @@
 # 只能在 Orca 界面里由所有者修改的设置。本文件是记录，不是配置源。
 name: bdc-产品
-agent: claude
+agent: codex
 permission: ask            # Ask for approval，创建时的默认值，所有者可以调整
 rule_set: product
 scene: bdc

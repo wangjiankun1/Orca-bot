@@ -40,7 +40,8 @@
 ## 现状与已知问题（2026-12-20）
 
 - 已由所有者于 2026-12-20 批准设计，尚未运行。设计见 `docs/decisions/0004-bdc-zhztdbs-scene-and-group.md`。
-- 4 个业务 bot：bdc-产品、bdc-总管、bdc-开发、bdc-评审；已发起 4 张 Create bot 提议卡，等所有者创建和建群 bdc-协同。
+- 4 个业务 bot 已创建：bdc-总管（实机目录 bdc，agent dsh）、bdc-产品（bdc-2，codex）、bdc-开发（bdc-3，codex）、bdc-评审（bdc-4，dsh）。群 bdc-协同 已建（实机目录 group-bdc）。
+- 待同步 SOUL.md、发起验收；验收通过后把 bot 状态改为 active。
 - 全团队常驻 bot 上限由所有者 2026-12-20 批准从 12 提高到 13；UI 设计由 bdc-产品 兼。
 - 测试不设常驻 bot，由 bdc-总管 按任务派临时 worker。
 - `main` 分支对应生产现状，`docs/PATCHES.md` 里标为生产现状的配置不改；待办里的安全问题不在本场景范围。
@@ -52,3 +53,4 @@
 |---|---|
 | 2026-12-20 | 立项：bdc 场景、产品设计角色原型、开发群 bdc-协同 |
 | 2026-12-20 | 所有者批准设计：常驻 bot 上限提高到 13，UI 设计由 bdc-产品 兼 |
+| 2026-12-20 | 所有者建好 4 个 bot 和群 bdc-协同；回填实机目录名与 agent |

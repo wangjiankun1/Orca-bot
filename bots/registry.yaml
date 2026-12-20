@@ -53,19 +53,19 @@ bots:
     source: bots/hlw-ops
     status: active
   - name: bdc-总管
-    folder: bdc-lead
+    folder: bdc
     source: bots/bdc-lead
     status: planned
   - name: bdc-产品
-    folder: bdc-product
+    folder: bdc-2
     source: bots/bdc-product
     status: planned
   - name: bdc-开发
-    folder: bdc-dev
+    folder: bdc-3
     source: bots/bdc-dev
     status: planned
   - name: bdc-评审
-    folder: bdc-review
+    folder: bdc-4
     source: bots/bdc-review
     status: planned
 
