@@ -68,6 +68,10 @@ bots:
     folder: bdc-4
     source: bots/bdc-review
     status: active
+  - name: ui-设计
+    folder: ui-design
+    source: bots/ui-design
+    status: planned
 
 groups:
   - name: ioc-协同

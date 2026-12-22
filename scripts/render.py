@@ -9,7 +9,7 @@
   python scripts/render.py --apply              写入仓库里的 SOUL.md
   python scripts/render.py --apply --only 名字  只生成一个 bot
 
-每个业务 bot 的 meta.yaml 里写 rule_set（lead、dev、product、readonly 或 ops，决定它取哪些带标记的行）和 scene（所在场景）。
+每个业务 bot 的 meta.yaml 里写 rule_set（lead、dev、product、readonly、ops 或 ui，决定它取哪些带标记的行）和 scene（所在场景）。
 规则里的 {{lead}} 会替换成同一场景里总管的显示名；所用规则里不含 {{lead}} 的角色组，在没有总管的场景里也能生成。
 """
 
@@ -25,7 +25,7 @@ RULES_FILE = os.path.join("rules", "business-rules.md")
 HEADING = "## 团队规则"
 START = "<!-- 团队规则：由 scripts/render.py 从 rules/business-rules.md 生成，不要手改。 -->"
 END = "<!-- 团队规则结束 -->"
-VALID_SETS = ("lead", "dev", "product", "readonly", "ops")
+VALID_SETS = ("lead", "dev", "product", "readonly", "ops", "ui")
 
 
 def parse_rules(text):

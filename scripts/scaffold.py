@@ -6,7 +6,7 @@
 
 用法:
   python scripts/scaffold.py init --scene <短名> --name <场景显示名> (--group <群名> | --no-group) [--repo-root <路径前缀>] [--project <Orca 项目名>]
-  python scripts/scaffold.py add --scene <短名> --role lead|product|dev|test|review|ops --name <显示名> --dir <仓库目录名> [其他选项]
+  python scripts/scaffold.py add --scene <短名> --role lead|product|dev|test|review|ui|ops --name <显示名> --dir <目录名> [其他选项]
 
 init 生成场景档案 scenes/<短名>/scene.md；带 --group 时还生成群设计 groups/<短名>-team/group.yaml，并在登记表里登记群。
 带 --no-group 的场景不建群，只能加运维类（ops）的 bot。
@@ -26,8 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render  # noqa: E402
 from sync import read_registry, read_text, soul_path  # noqa: E402
 
-ROLE_RULE_SET = {"lead": "lead", "dev": "dev", "product": "product", "test": "readonly", "review": "readonly", "ops": "ops"}
-LEADLESS_ROLES = {"ops"}  # 不需要总管、也不进群的角色
+ROLE_RULE_SET = {"lead": "lead", "dev": "dev", "product": "product", "test": "readonly", "review": "readonly", "ui": "ui", "ops": "ops"}
+LEADLESS_ROLES = {"ops", "ui"}  # 不需要总管、也不进群的角色
 TABLE_START = "<!-- 仓库表开始 -->"
 TABLE_END = "<!-- 仓库表结束 -->"
 LIST_START = "<!-- 仓库清单开始 -->"

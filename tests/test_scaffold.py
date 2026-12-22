@@ -13,7 +13,7 @@ from helpers import make_orca_home, make_repo, write  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 SCAFFOLD = os.path.join(SCRIPTS, "scaffold.py")
-RULES = "[all] 所有人都要遵守。\n[all!lead] 出了问题交给 {{lead}}。\n"
+RULES = "[all] 所有人都要遵守。\n[all!lead !ui] 出了问题交给 {{lead}}。\n[ui] 原型只写自己的目录。\n"
 FOLDERS = ["demo-lead", "demo-pd", "demo-be", "demo-fe", "demo-qa", "demo-rv"]
 CHIEF_SOUL = "# 首席\n\n管理所有者的 bot 团队。\n\n## Never\n\n- 不改自己的红线。\n"
 
@@ -93,6 +93,26 @@ class ScaffoldTests(unittest.TestCase):
         rendered = run(os.path.join(SCRIPTS, "render.py"), "--repo", self.repo)
         diff = run(os.path.join(SCRIPTS, "diff.py"), "--repo", self.repo, "--orca-home", self.orca)
         self.assertEqual(rendered.stdout.count("一致"), 6, rendered.stdout)
+        self.assertEqual(diff.returncode, 0, diff.stdout)
+
+    def test_a_general_ui_bot_needs_no_lead_and_no_group(self):
+        init = self.scaffold("init", "--scene", "uxdemo", "--name", "界面", "--no-group", "--apply")
+        self.assertEqual(init.returncode, 0, init.stderr)
+        added = self.scaffold("add", "--scene", "uxdemo", "--role", "ui", "--name", "uxdemo-设计", "--dir", "uxdemo-ui", "--apply")
+        self.assertEqual(added.returncode, 0, added.stderr)
+
+        soul = read(self.repo, "bots/uxdemo-ui/SOUL.md")
+        self.assertIn("通用 UI 设计", soul)
+        self.assertIn("uxdemo-设计", soul)
+        self.assertIn("原型只写自己的目录", soul)
+        self.assertIn("rule_set: ui\nscene: uxdemo\n", read(self.repo, "bots/uxdemo-ui/meta.yaml"))
+        self.assertIn("这个场景不建群", read(self.repo, "scenes/uxdemo/scene.md"))
+        self.assertFalse(os.path.exists(os.path.join(self.repo, "groups", "uxdemo-team")))
+
+        make_orca_home(self.orca, [("uxdemo-ui", soul)])
+        rendered = run(os.path.join(SCRIPTS, "render.py"), "--repo", self.repo)
+        diff = run(os.path.join(SCRIPTS, "diff.py"), "--repo", self.repo, "--orca-home", self.orca)
+        self.assertEqual(rendered.stdout.count("一致"), 1, rendered.stdout)
         self.assertEqual(diff.returncode, 0, diff.stdout)
 
     def test_a_bot_cannot_be_added_before_its_lead(self):
