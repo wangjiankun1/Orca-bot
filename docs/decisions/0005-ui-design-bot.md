@@ -1,6 +1,6 @@
 # 决策记录 0005：通用 UI 设计场景与 ui-设计 bot
 
-状态：设计草案，待所有者批准（2026-12-23）。起草在分支 `chief/2026-12-23-ui-bot`（基于待合并的 `chief/2026-12-20-bdc-zhztdbs`），批准前不创建 bot、不同步实机。本文件补充 [0001](0001-architecture.md)、[0002](0002-chief-scope-and-observation.md)、[0003](0003-hlw-test-env-ops-bot.md) 和 [0004](0004-bdc-zhztdbs-scene-and-group.md)。
+状态：已由所有者于 2026-12-23 批准（原话「批准设计，上限升到 14，发 Create bot 卡片」）。起草在分支 `chief/2026-12-23-ui-bot`（基于待合并的 `chief/2026-12-20-bdc-zhztdbs`），待所有者审阅合并；已发 `ui-设计` 的 Create bot 提议卡。本文件补充 [0001](0001-architecture.md)、[0002](0002-chief-scope-and-observation.md)、[0003](0003-hlw-test-env-ops-bot.md) 和 [0004](0004-bdc-zhztdbs-scene-and-group.md)。
 
 ## 需求
 
@@ -188,3 +188,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-23 | 初版，待所有者批准 |
+| 2026-12-23 | 所有者批准设计：上限升到 14，发 Create bot 卡片 |
