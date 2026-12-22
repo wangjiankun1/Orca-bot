@@ -71,7 +71,7 @@ bots:
   - name: ui-设计
     folder: ui
     source: bots/ui-design
-    status: planned
+    status: active
 
 groups:
   - name: ioc-协同
